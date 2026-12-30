@@ -634,7 +634,7 @@ class _PlotMethods:
             )
 
         self.grid = grid
-        self.darray = darray.squeeze().compute()
+        self.darray = (darray if darray.ndim == 1 else darray.squeeze()).compute()
 
     def __call__(self, **kwargs):
         return plot(self.grid, self.darray, **kwargs)
